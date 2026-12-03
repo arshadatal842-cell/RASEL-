@@ -1,366 +1,360 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ps" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رسائل | RASAEL</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #10251e;
-  color: white;
-}
-
-header {
-  background: #183c2e;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 2px solid #c6a45b;
-}
-
-header h1 {
-  color: #e5c477;
-  margin: 0;
-  font-size: 32px;
-}
-
-header p {
-  color: #d6e4dc;
-}
-
-.container {
-  max-width: 500px;
-  margin: 35px auto;
-  padding: 22px;
-}
-
-.card {
-  background: #1b382d;
-  border: 1px solid #456c56;
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 5px 20px #0005;
-}
-
-h2 {
-  text-align: center;
-  color: #e5c477;
-}
-
-input, textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border: 1px solid #668575;
-  border-radius: 8px;
-  background: #10251e;
-  color: white;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 8px;
-  background: #c6a45b;
-  color: #10251e;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #e5c477;
-}
-
-.secondary {
-  background: #315b46;
-  color: white;
-}
-
-.hidden {
-  display: none;
-}
-
-#status {
-  text-align: center;
-  color: #e5c477;
-  margin-top: 15px;
-}
-
-.message {
-  background: #294a3b;
-  border-radius: 8px;
-  padding: 12px;
-  margin: 10px 0;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  text-align: center;
-  color: #a9bdb1;
-  padding: 25px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RASEL - رسائل</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      color: #172033;
+    }
+    header {
+      background: #173b67;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 600px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #0001;
+      margin-bottom: 18px;
+    }
+    h2 { text-align: center; color: #173b67; }
+    input, textarea, button {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, textarea { border: 1px solid #ccd4df; }
+    textarea { min-height: 110px; resize: vertical; }
+    button {
+      border: 0;
+      background: #1769aa;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .secondary { background: #526579; }
+    .hidden { display: none; }
+    .message {
+      background: #f0f5fa;
+      padding: 12px;
+      border-radius: 9px;
+      margin: 10px 0;
+      overflow-wrap: anywhere;
+    }
+    #status, #appStatus, #startupError {
+      text-align: center;
+      color: #b42318;
+      overflow-wrap: anywhere;
+    }
+    #startupError { padding: 10px; }
+  </style>
 </head>
-
 <body>
+  <header>رسائل RASEL</header>
 
-<header>
-  <h1>رسائل</h1>
-  <p>منصة التواصل والمراسلة RASAEL</p>
-</header>
+  <div class="container">
+    <p id="startupError" role="alert"></p>
 
-<div class="container">
+    <section id="auth" class="card">
+      <h2>حساب ته ننوتل</h2>
+      <input id="email" type="email" autocomplete="email" placeholder="برېښنالیک">
+      <input id="password" type="password" autocomplete="current-password" placeholder="پټ نوم">
+      <button id="registerBtn" type="button">نوی حساب جوړول</button>
+      <button id="loginBtn" type="button">تسجيل الدخول</button>
+      <p id="status" role="status"></p>
+    </section>
 
-  <section class="card" id="auth">
-    <h2>مرحباً بك في رسائل</h2>
+    <section id="app" class="hidden">
+      <div class="card">
+        <h2 id="welcome">ښه راغلاست</h2>
+        <input id="recipient" type="email" placeholder="د ترلاسه کوونکي برېښنالیک">
+        <textarea id="messageText" maxlength="4000" placeholder="خپل پیغام ولیکئ"></textarea>
+        <button id="sendBtn" type="button">پیغام لېږل</button>
+        <p id="appStatus" role="status"></p>
+      </div>
 
-    <input id="email" type="email"
-      placeholder="البريد الإلكتروني">
+      <div class="card">
+        <h2>ترلاسه شوي پیغامونه</h2>
+        <div id="inbox">پیغامونه لوډ کېږي...</div>
+      </div>
 
-    <input id="password" type="password"
-      placeholder="كلمة المرور">
+      <button id="logoutBtn" class="secondary" type="button">وتل</button>
+    </section>
+  </div>
 
-    <button id="registerBtn">إنشاء حساب جديد</button>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      where,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    <button id="loginBtn" class="secondary">
-      تسجيل الدخول
-    </button>
-
-    <p id="status"></p>
-  </section>
-
-  <section class="card hidden" id="app">
-    <h2>حسابك الشخصي</h2>
-    <p id="welcome"></p>
-
-    <h3>إرسال رسالة جديدة</h3>
-
-    <input id="recipient" type="email"
-      placeholder="بريد المستلم الإلكتروني">
-
-    <textarea id="messageText"
-      placeholder="اكتب رسالتك هنا"></textarea>
-
-    <button id="sendBtn">إرسال الرسالة</button>
-
-    <h3>الرسائل الواردة</h3>
-    <div id="inbox">جاري تحميل الرسائل...</div>
-
-    <button id="logoutBtn" class="secondary">
-      تسجيل الخروج
-    </button>
-
-    <p id="appStatus"></p>
-  </section>
-
-</div>
-
-<footer>
-  RASAEL © 2026
-</footer>
-
-<script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  query,
-  where,
-  onSnapshot,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-// ضع معلومات Firebase الخاصة بمشروعك هنا
-  
-const firebaseConfig = {
-  apiKey: "ستا اصلي apiKey",
-  authDomain: "ستا اصلي authDomain",
-  projectId: "ستا اصلي projectId",
-  storageBucket: "ستا اصلي storageBucket",
-  messagingSenderId: "ستا اصلي messagingSenderId",
-  appId: "ستا اصلي appId"
-};
-
-const firebaseApp = initializeApp(firebaseConfig);
-  
-const firebaseConfig = {
+    /*
+      IMPORTANT:
+      Replace the placeholder values below with the exact values from
+      Firebase Console > Project settings > Your apps > SDK setup > Config.
+      Do not add import statements inside this object.
+    */
+   const firebaseConfig = {
   apiKey: "AIzaSyBy569z5FYYK9KO8ewlRnYuzwoqYEF8TRE",
   authDomain: "rasael-d9e34.firebaseapp.com",
   projectId: "rasael-d9e34",
   storageBucket: "rasael-d9e34.firebasestorage.app",
   messagingSenderId: "920571170441",
-  appId: "1:920571170441:web:82f9d5c74b8d8396ae0058",
-  measurementId: "G-LVS8L8MCWZ"
+  appId: "1:920571170441:web:82f9d5c74b8d8396ae0058"
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-};
 
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
+    const $ = (id) => document.getElementById(id);
+    const showStartupError = (message) => {
+      $("startupError").textContent = message;
+    };
 
-const $ = id => document.getElementById(id);
+    let auth;
+    let db;
+    let unsubscribeMessages = null;
+    let busy = false;
 
-function status(message) {
-  $("status").textContent = message;
-}
-
-function appStatus(message) {
-  $("appStatus").textContent = message;
-}
-
-// إنشاء حساب
-$("registerBtn").addEventListener("click", async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || password.length < 6) {
-    status("أدخل البريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل");
-    return;
-  }
-
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    status("تم إنشاء الحساب بنجاح");
-  } catch (error) {
-    status("خطأ: " + error.message);
-  }
-});
-
-// تسجيل الدخول
-$("loginBtn").addEventListener("click", async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (error) {
-    status("خطأ في تسجيل الدخول: " + error.message);
-  }
-});
-
-// مراقبة حالة الحساب
-let stopInbox = null;
-
-onAuthStateChanged(auth, user => {
-  if (stopInbox) {
-    stopInbox();
-    stopInbox = null;
-  }
-
-  if (user) {
-    $("auth").classList.add("hidden");
-    $("app").classList.remove("hidden");
-    $("welcome").textContent = "مرحباً: " + user.email;
-
-    loadInbox(user);
-  } else {
-    $("auth").classList.remove("hidden");
-    $("app").classList.add("hidden");
-  }
-});
-
-// تحميل الرسائل الواردة
-function loadInbox(user) {
-  const q = query(
-    collection(db, "messages"),
-    where("to", "==", user.email.toLowerCase())
-  );
-
-  stopInbox = onSnapshot(q, snapshot => {
-    $("inbox").innerHTML = "";
-
-    if (snapshot.empty) {
-      $("inbox").textContent = "لا توجد رسائل حتى الآن";
-      return;
+    function setBusy(value) {
+      busy = value;
+      ["registerBtn", "loginBtn", "sendBtn", "logoutBtn"].forEach((id) => {
+        const button = $(id);
+        if (button) button.disabled = value;
+      });
     }
 
-    snapshot.forEach(doc => {
-      const data = doc.data();
+    function readableError(error) {
+      const code = error?.code || "";
+      const messages = {
+        "auth/email-already-in-use": "دا برېښنالیک مخکې حساب لري. Login وکاروئ.",
+        "auth/invalid-email": "برېښنالیک سم نه دی.",
+        "auth/weak-password": "پټ نوم ډېر لنډ دی. لږ تر لږه ۶ توري وکاروئ.",
+        "auth/invalid-credential": "برېښنالیک یا پټ نوم ناسم دی.",
+        "auth/user-not-found": "دا حساب ونه موندل شو.",
+        "auth/wrong-password": "پټ نوم ناسم دی.",
+        "auth/too-many-requests": "ډېرې هڅې شوې دي. لږ وروسته بیا هڅه وکړئ.",
+        "permission-denied": "د Firestore اجازه نشته. د Firebase Rules برخه باید برابره شي.",
+        "unavailable": "له Firebase سره اړیکه نشته. انټرنېټ وګورئ."
+      };
+      return messages[code] || error?.message || "ناپېژندل شوې تېروتنه رامنځته شوه.";
+    }
 
-      const item = document.createElement("div");
-      item.className = "message";
+    function normalizeEmail(value) {
+      return value.trim().toLowerCase();
+    }
 
-      const sender = document.createElement("strong");
-      sender.textContent = "من: " + data.from;
+    try {
+      const requiredConfig = [
+        firebaseConfig.apiKey,
+        firebaseConfig.authDomain,
+        firebaseConfig.projectId,
+        firebaseConfig.storageBucket,
+        firebaseConfig.messagingSenderId,
+        firebaseConfig.appId
+      ];
 
-      const content = document.createElement("p");
-      content.textContent = data.text;
+      if (requiredConfig.some((value) => !value || value.startsWith("PASTE_"))) {
+        throw new Error("د Firebase Config ځینې ارزښتونه لا نه دي ځای پر ځای شوي.");
+      }
 
-      item.appendChild(sender);
-      item.appendChild(content);
+      const firebaseApp = initializeApp(firebaseConfig);
+      auth = getAuth(firebaseApp);
+      db = getFirestore(firebaseApp);
+    } catch (error) {
+      showStartupError("د پروګرام د پیل ستونزه: " + readableError(error));
+      throw error;
+    }
 
-      $("inbox").appendChild(item);
+    $("registerBtn").addEventListener("click", async () => {
+      if (busy) return;
+      const email = normalizeEmail($("email").value);
+      const password = $("password").value;
+      $("status").textContent = "";
+
+      if (!email || !password) {
+        $("status").textContent = "برېښنالیک او پټ نوم ولیکئ.";
+        return;
+      }
+
+      setBusy(true);
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        $("status").textContent = "حساب جوړ شو.";
+      } catch (error) {
+        $("status").textContent = readableError(error);
+      } finally {
+        setBusy(false);
+      }
     });
-  }, error => {
-    $("inbox").textContent = "تعذر تحميل الرسائل: " + error.message;
-  });
-}
 
-// إرسال رسالة
-$("sendBtn").addEventListener("click", async () => {
-  const user = auth.currentUser;
-  const recipient = $("recipient").value.trim().toLowerCase();
-  const message = $("messageText").value.trim();
+    $("loginBtn").addEventListener("click", async () => {
+      if (busy) return;
+      const email = normalizeEmail($("email").value);
+      const password = $("password").value;
+      $("status").textContent = "";
 
-  if (!user) return;
+      if (!email || !password) {
+        $("status").textContent = "برېښنالیک او پټ نوم ولیکئ.";
+        return;
+      }
 
-  if (!recipient || !message) {
-    appStatus("أدخل بريد المستلم ونص الرسالة");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "messages"), {
-      from: user.email.toLowerCase(),
-      to: recipient,
-      text: message,
-      createdAt: serverTimestamp()
+      setBusy(true);
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        $("status").textContent = "";
+      } catch (error) {
+        $("status").textContent = readableError(error);
+      } finally {
+        setBusy(false);
+      }
     });
 
-    $("messageText").value = "";
-    appStatus("تم إرسال الرسالة بنجاح");
-  } catch (error) {
-    appStatus("تعذر الإرسال: " + error.message);
-  }
-});
+    function loadMessages(user) {
+      if (unsubscribeMessages) {
+        unsubscribeMessages();
+        unsubscribeMessages = null;
+      }
 
-// تسجيل الخروج
-$("logoutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    status("تم تسجيل الخروج");
-  } catch (error) {
-    appStatus(error.message);
-  }
-});
-</script>
+      $("inbox").textContent = "پیغامونه لوډ کېږي...";
+      $("appStatus").textContent = "";
 
+      const inboxQuery = query(
+        collection(db, "messages"),
+        where("to", "==", normalizeEmail(user.email))
+      );
+
+      unsubscribeMessages = onSnapshot(
+        inboxQuery,
+        (snapshot) => {
+          $("inbox").replaceChildren();
+
+          if (snapshot.empty) {
+            $("inbox").textContent = "تر اوسه پیغام نشته.";
+            return;
+          }
+
+          snapshot.forEach((messageDoc) => {
+            const data = messageDoc.data();
+            const wrapper = document.createElement("div");
+            wrapper.className = "message";
+
+            const sender = document.createElement("strong");
+            sender.textContent = "لېږونکی: " + (data.from || "ناڅرګند");
+
+            const content = document.createElement("p");
+            content.textContent = data.text || "";
+
+            wrapper.append(sender, content);
+            $("inbox").appendChild(wrapper);
+          });
+        },
+        (error) => {
+          $("appStatus").textContent = readableError(error);
+        }
+      );
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        $("auth").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        $("welcome").textContent = "ښه راغلاست: " + user.email;
+        loadMessages(user);
+      } else {
+        $("auth").classList.remove("hidden");
+        $("app").classList.add("hidden");
+        $("inbox").textContent = "";
+        if (unsubscribeMessages) {
+          unsubscribeMessages();
+          unsubscribeMessages = null;
+        }
+      }
+    });
+
+    $("sendBtn").addEventListener("click", async () => {
+      if (busy) return;
+
+      const currentUser = auth.currentUser;
+      const to = normalizeEmail($("recipient").value);
+      const message = $("messageText").value.trim();
+
+      if (!currentUser) {
+        $("appStatus").textContent = "لومړی خپل حساب ته ننوځئ.";
+        return;
+      }
+      if (!to || !message) {
+        $("appStatus").textContent = "د ترلاسه کوونکي برېښنالیک او پیغام ولیکئ.";
+        return;
+      }
+      if (message.length > 4000) {
+        $("appStatus").textContent = "پیغام باید تر ۴۰۰۰ تورو زیات نه وي.";
+        return;
+      }
+
+      setBusy(true);
+      $("appStatus").textContent = "پیغام لېږل کېږي...";
+      try {
+        await addDoc(collection(db, "messages"), {
+          from: normalizeEmail(currentUser.email),
+          to,
+          text: message,
+          createdAt: serverTimestamp()
+        });
+
+        $("messageText").value = "";
+        $("recipient").value = "";
+        $("appStatus").textContent = "پیغام ولېږل شو.";
+        } catch (error) {
+        $("appStatus").textContent = readableError(error);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      if (busy) return;
+      setBusy(true);
+      try {
+        if (unsubscribeMessages) {
+          unsubscribeMessages();
+          unsubscribeMessages = null;
+        }
+        await signOut(auth);
+      } catch (error) {
+        $("appStatus").textContent = readableError(error);
+      } finally {
+        setBusy(false);
+      }
+    });
+  </script>
 </body>
 </html>
