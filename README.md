@@ -5,11 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رسائل | RASAEL</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -29,17 +26,9 @@ body {
   background: #10333b;
   border-radius: 18px;
   text-align: center;
-  box-shadow: 0 8px 30px #0005;
 }
 
-h1 {
-  color: #d4af37;
-  font-size: 38px;
-}
-
-p {
-  color: #cbd8d5;
-}
+h1 { color: #d4af37; font-size: 38px; }
 
 input {
   width: 100%;
@@ -61,52 +50,31 @@ button {
   border: none;
   border-radius: 9px;
   font-size: 17px;
-  cursor: pointer;
 }
 
-#message {
-  margin-top: 18px;
-  overflow-wrap: anywhere;
-}
+#message { overflow-wrap: anywhere; }
 </style>
 </head>
 
 <body>
-
 <div class="card">
-
   <h1>رسائل</h1>
-
   <p>منصة التواصل الخاصة بك</p>
 
   <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="البريد الإلكتروني" required>
 
-    <input
-      id="email"
-      type="email"
-      placeholder="البريد الإلكتروني"
-      required
-    >
+    <input id="password" type="password"
+      placeholder="كلمة المرور" required>
 
-    <input
-      id="password"
-      type="password"
-      placeholder="كلمة المرور"
-      required
-    >
-
-    <button type="submit">
-      تسجيل الدخول
-    </button>
-
+    <button type="submit">تسجيل الدخول</button>
   </form>
 
   <p id="message"></p>
-
 </div>
 
 <script type="module">
-
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -116,7 +84,6 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Firebase Configuration
 const firebaseConfig = {
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
@@ -142,15 +109,11 @@ const analytics = getAnalytics(app);
 
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Login
-const loginForm = document.getElementById("loginForm");
-
-loginForm.addEventListener("submit", async (event) => {
-
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("email").value.trim();
@@ -160,27 +123,13 @@ loginForm.addEventListener("submit", async (event) => {
   message.textContent = "جاري تسجيل الدخول...";
 
   try {
-
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
+    await signInWithEmailAndPassword(auth, email, password);
     message.textContent = "تم تسجيل الدخول بنجاح";
-
   } catch (error) {
-
     console.error(error);
-
-    message.textContent =
-      "فشل تسجيل الدخول: " + error.message;
-
+    message.textContent = "فشل تسجيل الدخول: " + error.message;
   }
-
 });
-
 </script>
-
 </body>
 </html>
