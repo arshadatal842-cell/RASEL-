@@ -5,8 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رسائل | RASAEL</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -17,6 +21,7 @@ body {
   color: white;
   font-family: Arial, sans-serif;
 }
+
 .card {
   width: 90%;
   max-width: 400px;
@@ -26,8 +31,16 @@ body {
   text-align: center;
   box-shadow: 0 8px 30px #0005;
 }
-h1 { color: #d4af37; font-size: 35px; }
-p { color: #cbd8d5; }
+
+h1 {
+  color: #d4af37;
+  font-size: 35px;
+}
+
+p {
+  color: #cbd8d5;
+}
+
 input {
   width: 100%;
   padding: 15px;
@@ -38,6 +51,7 @@ input {
   color: white;
   font-size: 16px;
 }
+
 button {
   width: 100%;
   padding: 15px;
@@ -47,21 +61,35 @@ button {
   border: none;
   border-radius: 9px;
   font-size: 17px;
+  cursor: pointer;
 }
-#message { margin-top: 18px; }
+
+#message {
+  margin-top: 18px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
   <h1>رسائل</h1>
   <p>منصة التواصل الخاصة بك</p>
 
   <form id="loginForm">
-    <input id="email" type="email"
-      placeholder="البريد الإلكتروني" required>
+    <input
+      id="email"
+      type="email"
+      placeholder="البريد الإلكتروني"
+      required
+    >
 
-    <input id="password" type="password"
-      placeholder="كلمة المرور" required>
+    <input
+      id="password"
+      type="password"
+      placeholder="كلمة المرور"
+      required
+    >
 
     <button type="submit">تسجيل الدخول</button>
   </form>
@@ -70,6 +98,7 @@ button {
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -79,9 +108,9 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// د Firebase تنظیمات دلته ځای پر ځای کړه
+// خپل اصلي Firebase Config دلته کېږده
 const firebaseConfig = {
-  // Import the functions you need from the SDKs you need
+// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -109,21 +138,43 @@ const auth = getAuth(app);
 
 document.getElementById("loginForm")
 .addEventListener("submit", async (event) => {
+
   event.preventDefault();
 
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("message");
+  const email =
+    document.getElementById("email").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  const message =
+    document.getElementById("message");
 
   message.textContent = "جاري تسجيل الدخول...";
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
-    message.textContent = "تم تسجيل الدخول بنجاح";
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    message.textContent =
+      "تم تسجيل الدخول بنجاح";
+
   } catch (error) {
-    message.textContent = "تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.";
+
+    message.textContent =
+      "فشل تسجيل الدخول. تحقق من البيانات وإعدادات Firebase.";
+
+    console.error(error);
+
   }
+
 });
+
 </script>
+
 </body>
 </html>
