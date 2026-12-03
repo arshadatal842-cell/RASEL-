@@ -194,15 +194,18 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 // ضع معلومات Firebase الخاصة بمشروعك هنا
+  
 const firebaseConfig = {
-  // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+  apiKey: "ستا اصلي apiKey",
+  authDomain: "ستا اصلي authDomain",
+  projectId: "ستا اصلي projectId",
+  storageBucket: "ستا اصلي storageBucket",
+  messagingSenderId: "ستا اصلي messagingSenderId",
+  appId: "ستا اصلي appId"
+};
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseApp = initializeApp(firebaseConfig);
+  
 const firebaseConfig = {
   apiKey: "AIzaSyBy569z5FYYK9KO8ewlRnYuzwoqYEF8TRE",
   authDomain: "rasael-d9e34.firebaseapp.com",
