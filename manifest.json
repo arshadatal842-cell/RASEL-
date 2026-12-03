@@ -1,1 +1,20 @@
-
+{
+  "id": "/RASEL-/",
+  "name": "RASEL",
+  "short_name": "RASEL",
+  "description": "RASEL is a messaging application for sending and receiving messages.",
+  "start_url": "/RASEL-/",
+  "scope": "/RASEL-/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1020",
+  "icons": [
+    {
+      "src": "/RASEL-/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
