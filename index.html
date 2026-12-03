@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RASEL - رسائل</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -41,9 +42,7 @@ input,textarea,button{
  border-radius:8px;
  font-size:16px;
 }
-input,textarea{
- border:1px solid #ccd4df;
-}
+input,textarea{border:1px solid #ccd4df}
 textarea{min-height:110px}
 button{
  border:0;
@@ -51,7 +50,6 @@ button{
  color:white;
  cursor:pointer;
 }
-button:hover{background:#104d80}
 .secondary{background:#526579}
 .hidden{display:none}
 .message{
@@ -67,8 +65,8 @@ button:hover{background:#104d80}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>رسائل RASEL</header>
 
 <div class="container">
@@ -132,10 +130,8 @@ import {
  onSnapshot,
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-/* خپل اصلي Firebase معلومات دلته وساته */
 const firebaseConfig = {
- // Import the functions you need from the SDKs you need
+  // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -156,7 +152,6 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
-
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
@@ -165,6 +160,8 @@ const db = getFirestore(firebaseApp);
 
 const $ = id => document.getElementById(id);
 
+let unsubscribe = null;
+
 $("registerBtn").onclick = async () => {
  try {
   await createUserWithEmailAndPassword(
@@ -172,7 +169,9 @@ $("registerBtn").onclick = async () => {
    $("email").value.trim(),
    $("password").value
   );
+
   $("status").textContent = "حساب جوړ شو";
+
  } catch(error) {
   $("status").textContent = error.message;
  }
@@ -185,28 +184,39 @@ $("loginBtn").onclick = async () => {
    $("email").value.trim(),
    $("password").value
   );
+
   $("status").textContent = "";
+
  } catch(error) {
   $("status").textContent = error.message;
  }
 };
 
 onAuthStateChanged(auth, user => {
+
  if(user) {
   $("auth").classList.add("hidden");
   $("app").classList.remove("hidden");
-  $("welcome").textContent = "ښه راغلاست: " + user.email;
+
+  $("welcome").textContent =
+   "ښه راغلاست: " + user.email;
+
   loadMessages(user);
+
  } else {
   $("auth").classList.remove("hidden");
   $("app").classList.add("hidden");
   $("inbox").innerHTML = "";
+
+  if(unsubscribe) {
+   unsubscribe();
+   unsubscribe = null;
+  }
  }
 });
 
-let unsubscribe = null;
-
 function loadMessages(user) {
+
  if(unsubscribe) unsubscribe();
 
  const q = query(
@@ -215,6 +225,7 @@ function loadMessages(user) {
  );
 
  unsubscribe = onSnapshot(q, snapshot => {
+
   $("inbox").innerHTML = "";
 
   if(snapshot.empty) {
@@ -223,7 +234,9 @@ function loadMessages(user) {
   }
 
   snapshot.forEach(doc => {
+
    const data = doc.data();
+
    const div = document.createElement("div");
    div.className = "message";
 
@@ -236,42 +249,55 @@ function loadMessages(user) {
    div.append(sender,content);
    $("inbox").appendChild(div);
   });
+
  }, error => {
   $("appStatus").textContent = error.message;
  });
 }
 
 $("sendBtn").onclick = async () => {
+
  const to = $("recipient").value.trim().toLowerCase();
  const message = $("messageText").value.trim();
 
  if(!to || !message) {
-  $("appStatus").textContent = "برېښنالیک او پیغام ولیکئ";
+  $("appStatus").textContent =
+   "برېښنالیک او پیغام ولیکئ";
   return;
  }
 
  try {
+
   await addDoc(collection(db,"messages"), {
+
    from: auth.currentUser.email,
    to: to,
    text: message,
    createdAt: serverTimestamp()
+
   });
 
   $("messageText").value = "";
   $("recipient").value = "";
+
   $("appStatus").textContent = "پیغام ولېږل شو";
+
  } catch(error) {
   $("appStatus").textContent = error.message;
  }
 };
 
 $("logoutBtn").onclick = async () => {
- if(unsubscribe) unsubscribe();
+
+ if(unsubscribe) {
+  unsubscribe();
+  unsubscribe = null;
+ }
+
  await signOut(auth);
 };
 
 </script>
 </body>
-  </html>
-  
+ </html>
+ 
