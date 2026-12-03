@@ -34,7 +34,7 @@ body {
 
 h1 {
   color: #d4af37;
-  font-size: 35px;
+  font-size: 38px;
 }
 
 p {
@@ -66,6 +66,7 @@ button {
 
 #message {
   margin-top: 18px;
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -73,10 +74,13 @@ button {
 <body>
 
 <div class="card">
+
   <h1>رسائل</h1>
+
   <p>منصة التواصل الخاصة بك</p>
 
   <form id="loginForm">
+
     <input
       id="email"
       type="email"
@@ -91,10 +95,14 @@ button {
       required
     >
 
-    <button type="submit">تسجيل الدخول</button>
+    <button type="submit">
+      تسجيل الدخول
+    </button>
+
   </form>
 
   <p id="message"></p>
+
 </div>
 
 <script type="module">
@@ -108,7 +116,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// خپل اصلي Firebase Config دلته کېږده
+// Firebase Configuration
 const firebaseConfig = {
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
@@ -131,24 +139,23 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-document.getElementById("loginForm")
-.addEventListener("submit", async (event) => {
+// Login
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
-  const email =
-    document.getElementById("email").value;
-
-  const password =
-    document.getElementById("password").value;
-
-  const message =
-    document.getElementById("message");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
 
   message.textContent = "جاري تسجيل الدخول...";
 
@@ -160,15 +167,14 @@ document.getElementById("loginForm")
       password
     );
 
-    message.textContent =
-      "تم تسجيل الدخول بنجاح";
+    message.textContent = "تم تسجيل الدخول بنجاح";
 
   } catch (error) {
 
-    message.textContent =
-      "فشل تسجيل الدخول. تحقق من البيانات وإعدادات Firebase.";
-
     console.error(error);
+
+    message.textContent =
+      "فشل تسجيل الدخول: " + error.message;
 
   }
 
