@@ -108,9 +108,8 @@ placeholder="خپل پیغام ولیکئ"></textarea>
 </section>
 </div>
 
-<script type="module">
-
-import { initializeApp }
+<script type="module"
+ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
@@ -130,6 +129,7 @@ import {
  onSnapshot,
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
 const firebaseConfig = {
   // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
@@ -156,9 +156,7 @@ const analytics = getAnalytics(app);
 
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
- console.log("RASEL JavaScript is working");
 const db = getFirestore(firebaseApp);
-
 const $ = id => document.getElementById(id);
 
 let unsubscribe = null;
