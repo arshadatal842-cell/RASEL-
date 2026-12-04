@@ -852,5 +852,183 @@ function loadMessages(user) {
         const content = document.createElement("p");
         content.textContent = data.text || "";
 
-        box.append(sender, content);
-        $("in
+        
+box.append(sender, content);
+$("inbox").append(box);
+});
+},
+error => {
+  $("inbox").textContent = readableError(error);
+}
+);
+}
+
+// د پیغام لېږل
+$("sendBtn").onclick = async () => {
+  if (busy || !auth.currentUser) return;
+
+  const recipient = normalizeEmail($("recipient").value);
+  const message = $("messageText").value.trim();
+
+  if (!auth.currentUser.email) {
+    showStatus("appStatus", "د پیغام لېږلو لپاره خپل برېښنالیک له حساب سره ونښلوه.");
+    return;
+  }
+
+  if (!recipient || !message) {
+    showStatus("appStatus", "د ترلاسه کوونکي برېښنالیک او پیغام ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    await addDoc(collection(db, "messages"), {
+      from: normalizeEmail(auth.currentUser.email),
+      to: recipient,
+      text: message,
+      createdAt: serverTimestamp()
+    });
+
+    $("messageText").value = "";
+    showStatus("appStatus", "پیغام په بریالیتوب ولېږل شو.");
+
+  } catch (error) {
+    showStatus("appStatus", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د مدیر اداره
+async function loadAdminData() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
+
+  showStatus("adminStatus", "معلومات لوډ کېږي...");
+
+  try {
+    const usersSnapshot = await getDocs(collection(db, "users"));
+    const messagesSnapshot = await getDocs(collection(db, "messages"));
+
+    $("adminUsers").replaceChildren();
+    $("adminMessages").replaceChildren();
+
+    usersSnapshot.forEach(userDoc => {
+      const data = userDoc.data();
+      const item = document.createElement("div");
+      item.className = "message";
+
+      item.textContent =
+        "نوم: " + (data.displayName || "نامعلوم") +
+        " | برېښنالیک: " + (data.email || "نشته") +
+        " | موبایل: " + (data.phoneNumber || "نشته");
+
+      $("adminUsers").append(item);
+    });
+
+    messagesSnapshot.forEach(messageDoc => {
+      const data = messageDoc.data();
+      const item = document.createElement("div");
+      item.className = "message";
+
+      const info = document.createElement("p");
+      info.textContent =
+        "لېږونکی: " + (data.from || "") +
+        " | ترلاسه کوونکی: " + (data.to || "") +
+        " | پیغام: " + (data.text || "");
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "action danger";
+      deleteButton.textContent = "پیغام ړنګول";
+
+      deleteButton.onclick = async () => {
+        if (!confirm("ایا دا پیغام ړنګول غواړې؟")) return;
+
+        try {
+          await deleteDoc(doc(db, "messages", messageDoc.id));
+          item.remove();
+        } catch (error) {
+          showStatus("adminStatus", readableError(error));
+        }
+      };
+
+      item.append(info, deleteButton);
+      $("adminMessages").append(item);
+    });
+
+    showStatus("adminStatus", "معلومات تازه شول.");
+
+  } catch (error) {
+    showStatus("adminStatus", readableError(error));
+  }
+};
+
+$("refreshAdminBtn").onclick = loadAdminData;
+
+// له حسابه وتل
+$("logoutBtn").onclick = async () => {
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showStatus("status", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د کاروونکي د ننوتلو حالت
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    $("auth").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    $("welcome").textContent =
+      "ښه راغلاست " + (user.displayName || user.email || user.phoneNumber || "");
+
+    $("accountInfo").textContent =
+      "نوم: " + (user.displayName || "نشته") +
+      " | برېښنالیک: " + (user.email || "نشته") +
+      " | موبایل: " + (user.phoneNumber || "نشته");
+
+    $("adminPanel").classList.toggle(
+      "hidden",
+      user.uid !== ADMIN_UID
+    );
+
+    try {
+      await saveUserProfile(user);
+      loadMessages(user);
+
+      if (user.uid === ADMIN_UID) {
+        await loadAdminData();
+      }
+    } catch (error) {
+      showStatus("appStatus", readableError(error));
+    }
+
+    window.showPage("home");
+
+  } else {
+    $("app").classList.add("hidden");
+    $("auth").classList.remove("hidden");
+
+    if (unsubscribeMessages) {
+      unsubscribeMessages();
+      unsubscribeMessages = null;
+    }
+  }
+});
+
+// د Service Worker ثبتول
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/RASEL-/sw.js")
+    .catch(error => {
+      console.error("Service Worker:", error);
+    });
+}
+
+  
