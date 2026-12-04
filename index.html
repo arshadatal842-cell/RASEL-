@@ -3,194 +3,854 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0D5257">
+<link rel="manifest" href="/RASEL-/manifest.json">
 <title>رسائل RASEL</title>
 
 <style>
 :root {
-  --main: #0D5257;
-  --accent: #14B8A6;
-  --bg: #F0F7F6;
-  --card: #FFFFFF;
-  --text: #173B3B;
+  --main:#0D5257;
+  --accent:#14B8A6;
+  --bg:#F0F7F6;
+  --card:#FFFFFF;
+  --text:#173B3B;
 }
 body.dark {
-  --bg: #101C1D;
-  --card: #1B2B2C;
-  --text: #F1F7F6;
+  --bg:#101C1D;
+  --card:#1B2B2C;
+  --text:#F1F7F6;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 header {
-  background: var(--main);
-  color: white;
-  padding: 20px;
-  text-align: center;
-  font-size: 25px;
-  font-weight: bold;
+  background:var(--main);
+  color:white;
+  text-align:center;
+  padding:20px;
+  font-size:25px;
+  font-weight:bold;
 }
 nav {
-  display: flex;
-  justify-content: space-around;
-  background: var(--card);
-  padding: 12px 4px;
-  position: sticky;
-  top: 0;
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  background:var(--card);
+  padding:10px 3px;
+  position:sticky;
+  top:0;
+  z-index:5;
 }
 nav button {
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 14px;
+  width:auto;
+  background:transparent;
+  color:var(--text);
+  padding:10px;
+  margin:2px;
+  font-size:14px;
 }
-main { padding: 15px; max-width: 650px; margin: auto; }
+main {
+  max-width:650px;
+  margin:auto;
+  padding:14px;
+}
 .panel {
-  background: var(--card);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 15px;
-  box-shadow: 0 3px 12px #00000010;
+  background:var(--card);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 3px 12px #00000010;
 }
-h2 { color: var(--main); }
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  border: 1px solid #CBD5D5;
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
+h2 {color:var(--main);text-align:center}
+h3 {color:var(--main)}
+input,textarea {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border:1px solid #CBD5D5;
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
 }
-button.action {
-  background: var(--main);
-  color: white;
-  border: 0;
-  padding: 13px 18px;
-  border-radius: 10px;
-  width: 100%;
-  margin-top: 8px;
-  font-size: 16px;
+button {
+  border:0;
+  cursor:pointer;
+  border-radius:10px;
 }
-button.action:active { opacity: .8; }
+.action {
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  background:var(--main);
+  color:white;
+  font-size:16px;
+}
+.secondary {background:#526579;color:white}
+.danger {background:#B42318;color:white}
+button:disabled {opacity:.55;cursor:wait}
+.hidden {display:none!important}
 .welcome {
-  background: linear-gradient(135deg, var(--main), var(--accent));
-  color: white;
-  padding: 24px;
-  border-radius: 17px;
-  margin-bottom: 15px;
+  background:linear-gradient(135deg,var(--main),var(--accent));
+  color:white;
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:15px;
 }
-.small { font-size: 13px; opacity: .8; }
-.hidden { display: none; }
+.welcome h2 {color:white}
+.message {
+  background:var(--bg);
+  padding:13px;
+  border-radius:10px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+.status {
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  margin:10px 0;
+}
+.small {font-size:13px;opacity:.8}
 .color-row {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
 }
 .color-choice {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 3px solid white;
-  box-shadow: 0 0 0 1px #999;
+  width:42px;
+  height:42px;
+  border:3px solid white;
+  box-shadow:0 0 0 1px #888;
+  border-radius:50%;
 }
+.tabs {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+}
+.tabs button {flex:1;padding:12px;background:#DCEBE9;color:#173B3B}
+.tabs button.active {background:var(--main);color:white}
 </style>
 </head>
 
 <body>
-<header>رسائل RASEL</header>
 
-<nav>
-<button onclick="showPage('home')">کور</button>
-<button onclick="showPage('friends')">ملګري</button>
-<button onclick="showPage('messages')">پیغامونه</button>
-<button onclick="showPage('settings')">امستنې</button>
-</nav>
+<header>رسائل RASEL</header>
 
 <main>
 
+<p id="startupError" class="status"></p>
+
+<!-- د ننوتلو او حساب جوړولو برخه -->
+<section id="auth">
+
+<div class="panel">
+  <h2>رسائل ته ښه راغلاست</h2>
+  <p style="text-align:center">د ننوتلو طریقه وټاکئ</p>
+
+  <div class="tabs">
+    <button id="emailTab" class="active" type="button">برېښنالیک</button>
+    <button id="phoneTab" type="button">موبایل نمبر</button>
+  </div>
+
+  <!-- د برېښنالیک برخه -->
+  <div id="emailArea">
+    <input id="emailName" placeholder="ستاسو نوم">
+    <input id="email" type="email" placeholder="برېښنالیک">
+    <input id="password" type="password" placeholder="پټنوم">
+
+    <button id="registerBtn" class="action" type="button">
+      نوی حساب جوړول
+    </button>
+
+    <button id="loginBtn" class="action secondary" type="button">
+      حساب ته ننوتل
+    </button>
+  </div>
+
+  <!-- د موبایل برخه -->
+  <div id="phoneArea" class="hidden">
+    <input id="phoneName" placeholder="ستاسو بشپړ نوم">
+    <input id="phoneNumber" type="tel" placeholder="د موبایل نمبر، لکه +937XXXXXXXX">
+
+    <div id="recaptcha-container"></div>
+
+    <button id="sendCodeBtn" class="action" type="button">
+      د SMS کوډ ترلاسه کول
+    </button>
+
+    <div id="codeArea" class="hidden">
+      <input id="smsCode" inputmode="numeric" maxlength="6"
+        placeholder="شپږ عددي تصدیقي کوډ">
+
+      <button id="verifyCodeBtn" class="action" type="button">
+        کوډ تاییدول
+      </button>
+    </div>
+  </div>
+
+  <p id="status" class="status" role="status"></p>
+
+  <p class="small">
+    د موبایل د ننوتلو لپاره به ستا شمېرې ته د SMS تصدیقي کوډ واستول شي.
+  </p>
+</div>
+</section>
+
+<!-- د پروګرام اصلي برخه -->
+<section id="app" class="hidden">
+
+<nav>
+  <button onclick="showPage('home')">کور</button>
+  <button onclick="showPage('friends')">ملګري</button>
+  <button onclick="showPage('messages')">پیغامونه</button>
+  <button onclick="showPage('settings')">امستنې</button>
+  <button onclick="showPage('account')">زما حساب</button>
+</nav>
+
+<!-- کور -->
 <section id="home">
-<div class="welcome">
-<h2 style="color:white">رسائل ته ښه راغلاست</h2>
-<p>ستاسو د اړیکو نړۍ</p>
-</div>
+  <div class="welcome">
+    <h2>رسائل ته ښه راغلاست</h2>
+    <p id="welcome">ستاسو د اړیکو نړۍ</p>
+  </div>
 
-<div class="panel">
-<h2>زموږ موخه</h2>
-<p>له ملګرو او کورنۍ سره په اسانه اړیکه کې اوسئ.</p>
-</div>
+  <div class="panel">
+    <h2>زموږ موخه</h2>
+    <p>له ملګرو او کورنۍ سره په اسانه اړیکه کې اوسئ.</p>
+  </div>
 </section>
 
+<!-- ملګري -->
 <section id="friends" class="hidden">
-<div class="panel">
-<h2>ملګري</h2>
-<input placeholder="د ملګري لټون">
-<p>د ملګرو لېست به دلته ښکاره شي.</p>
-</div>
+  <div class="panel">
+    <h2>ملګري</h2>
+    <p>د ملګرو ځانګړې برخه به په راتلونکي پړاو کې بشپړه شي.</p>
+  </div>
 </section>
 
+<!-- پیغامونه -->
 <section id="messages" class="hidden">
-<div class="panel">
-<h2>پیغامونه</h2>
-<p>ستاسې خبرې اترې به دلته ښکاره شي.</p>
-</div>
+  <div class="panel">
+    <h2>نوی پیغام</h2>
+
+    <input id="recipient" type="email"
+      placeholder="د ترلاسه کوونکي برېښنالیک">
+
+    <textarea id="messageText" maxlength="4000"
+      placeholder="خپل پیغام ولیکئ"></textarea>
+
+    <button id="sendBtn" class="action" type="button">
+      پیغام لېږل
+    </button>
+
+    <p id="appStatus" class="status"></p>
+  </div>
+
+  <div class="panel">
+    <h2>ترلاسه شوي پیغامونه</h2>
+    <div id="inbox">پیغامونه لوډ کېږي...</div>
+  </div>
 </section>
 
+<!-- امستنې -->
 <section id="settings" class="hidden">
-<div class="panel">
-<h2>د پروګرام امستنې</h2>
+  <div class="panel">
+    <h2>د پروګرام امستنې</h2>
 
-<p>د خوښې رنګ وټاکئ:</p>
-<div class="color-row">
-<button class="color-choice" style="background:#0D5257" onclick="setColor('#0D5257')"></button>
-<button class="color-choice" style="background:#2563EB" onclick="setColor('#2563EB')"></button>
-<button class="color-choice" style="background:#7C3AED" onclick="setColor('#7C3AED')"></button>
-<button class="color-choice" style="background:#DB2777" onclick="setColor('#DB2777')"></button>
-<button class="color-choice" style="background:#D97706" onclick="setColor('#D97706')"></button>
-<button class="color-choice" style="background:#15803D" onclick="setColor('#15803D')"></button>
-</div>
+    <p>د خوښې رنګ وټاکئ:</p>
 
-<button class="action" onclick="toggleDark()">د شپې او ورځې بڼه بدلول</button>
-<p class="small">ستاسې د رنګ انتخاب په همدې وسیله کې خوندي کېږي.</p>
-</div>
+    <div class="color-row">
+      <button class="color-choice" style="background:#0D5257"
+        onclick="setColor('#0D5257')"></button>
+      <button class="color-choice" style="background:#2563EB"
+        onclick="setColor('#2563EB')"></button>
+      <button class="color-choice" style="background:#7C3AED"
+        onclick="setColor('#7C3AED')"></button>
+      <button class="color-choice" style="background:#DB2777"
+        onclick="setColor('#DB2777')"></button>
+      <button class="color-choice" style="background:#D97706"
+        onclick="setColor('#D97706')"></button>
+      <button class="color-choice" style="background:#15803D"
+        onclick="setColor('#15803D')"></button>
+    </div>
+
+    <button class="action" onclick="toggleDark()">
+      د شپې او ورځې بڼه بدلول
+    </button>
+  </div>
 </section>
 
+<!-- زما حساب -->
+<section id="account" class="hidden">
+  <div class="panel">
+    <h2>زما حساب</h2>
+    <p id="accountInfo"></p>
+
+    <hr>
+
+    <h3>برېښنالیک له حساب سره نښلول</h3>
+    <p class="small">
+      که د موبایل له لارې حساب ته داخل شوی یې، خپل برېښنالیک او پټنوم دلته ورزیات کړه.
+    </p>
+
+    <input id="linkEmail" type="email" placeholder="برېښنالیک">
+    <input id="linkPassword" type="password" placeholder="نوی پټنوم">
+
+    <button id="linkEmailBtn" class="action" type="button">
+      برېښنالیک له حساب سره نښلول
+    </button>
+
+    <hr>
+
+    <h3>موبایل له حساب سره نښلول</h3>
+    <p class="small">
+      که د برېښنالیک له لارې داخل شوی یې، خپل موبایل هم له همدې حساب سره نښلولای شې.
+    </p>
+
+    <input id="linkPhone" type="tel" placeholder="موبایل نمبر، لکه +937XXXXXXXX">
+
+    <div id="link-recaptcha-container"></div>
+
+    <button id="linkPhoneBtn" class="action" type="button">
+      د موبایل د تایید کوډ لېږل
+    </button>
+
+    <div id="linkCodeArea" class="hidden">
+      <input id="linkSmsCode" inputmode="numeric" maxlength="6"
+        placeholder="د موبایل تصدیقي کوډ">
+
+      <button id="verifyLinkPhoneBtn" class="action" type="button">
+        موبایل تاییدول او نښلول
+      </button>
+    </div>
+
+    <p id="accountStatus" class="status"></p>
+  </div>
+</section>
+
+<!-- د مدیر اداره -->
+<section id="adminPanel" class="panel hidden">
+  <h2>د RASEL د مدیر اداره</h2>
+  <p style="text-align:center">ښه راغلاست ARSHAD</p>
+
+  <button id="refreshAdminBtn" class="action" type="button">
+    تازه کول
+  </button>
+
+  <h3>ثبت شوي کاروونکي</h3>
+  <div id="adminUsers"></div>
+
+  <h3>ټول پیغامونه</h3>
+  <div id="adminMessages"></div>
+
+  <p id="adminStatus" class="status"></p>
+</section>
+
+<button id="logoutBtn" class="action secondary" type="button">
+  له حسابه وتل
+</button>
+
+</section>
 </main>
 
-<script>
-function showPage(page) {
-  document.querySelectorAll('main section').forEach(s => {
-    s.classList.add('hidden');
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  updateProfile,
+  EmailAuthProvider,
+  linkWithCredential,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  linkWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  where,
+  onSnapshot,
+  serverTimestamp,
+  getDocs,
+  doc,
+  setDoc,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBy569z5FYYK9KO8ewlRnYuzwoqYEF8TRE",
+  authDomain: "rasael-d9e34.firebaseapp.com",
+  projectId: "rasael-d9e34",
+  storageBucket: "rasael-d9e34.firebasestorage.app",
+  messagingSenderId: "920571170441",
+  appId: "1:920571170441:web:82f9d5c74b8d8396ae0058",
+  measurementId: "G-LVS8L8MCWZ"
+};
+
+const ADMIN_UID = "CYfZV0quy1OWlYjhcsPhJX4w6Jt1";
+
+const $ = id => document.getElementById(id);
+
+let auth;
+let db;
+let busy = false;
+let unsubscribeMessages = null;
+let phoneConfirmation = null;
+let linkConfirmation = null;
+let phoneVerifier = null;
+let linkVerifier = null;
+let phoneFlow = "signin";
+let pendingPhoneName = "";
+
+function setBusy(value) {
+  busy = value;
+
+  [
+    "registerBtn",
+    "loginBtn",
+    "sendCodeBtn",
+    "verifyCodeBtn",
+    "sendBtn",
+    "logoutBtn",
+    "linkEmailBtn",
+    "linkPhoneBtn",
+    "verifyLinkPhoneBtn"
+  ].forEach(id => {
+    if ($(id)) $(id).disabled = value;
   });
-  document.getElementById(page).classList.remove('hidden');
 }
 
-function setColor(color) {
-  document.documentElement.style.setProperty('--main', color);
-  localStorage.setItem('raselColor', color);
+function showStatus(id, message) {
+  $(id).textContent = message;
 }
 
-function toggleDark() {
-  document.body.classList.toggle('dark');
+function normalizeEmail(value) {
+  return value.trim().toLowerCase();
+}
+
+function readableError(error) {
+  const messages = {
+    "auth/email-already-in-use":
+      "دا برېښنالیک له بل حساب سره تړلی دی. خپل پخواني حساب ته ننوځه.",
+    "auth/invalid-email":
+      "برېښنالیک سم نه دی.",
+    "auth/weak-password":
+      "پټنوم لږ تر لږه ۶ توري ولري.",
+    "auth/invalid-credential":
+      "برېښنالیک یا پټنوم ناسم دی.",
+    "auth/user-not-found":
+      "دا حساب ونه موندل شو.",
+    "auth/wrong-password":
+      "پټنوم ناسم دی.",
+    "auth/invalid-phone-number":
+      "د موبایل شمېره ناسمه ده. د هېواد کوډ هم ولیکه.",
+    "auth/invalid-verification-code":
+      "د SMS کوډ ناسم دی.",
+    "auth/code-expired":
+      "د تایید کوډ وخت تېر شوی. نوی کوډ وغواړه.",
+    "auth/credential-already-in-use":
+      "دا موبایل یا برېښنالیک له بل حساب سره تړلی دی. د حسابونو د یوځای کولو لپاره جلا خوندي پروسه پکار ده.",
+    "auth/provider-already-linked":
+      "دا طریقه له مخکې له حساب سره تړلې ده.",
+    "auth/too-many-requests":
+      "ډېرې هڅې شوې دي. لږ وروسته بیا هڅه وکړه.",
+    "auth/quota-exceeded":
+      "د SMS د لېږلو حد پوره شوی. وروسته بیا هڅه وکړه.",
+    "auth/captcha-check-failed":
+      "د امنیتي تایید ستونزه ده. پاڼه بیا تازه کړه.",
+    "permission-denied":
+      "د Firebase اجازه نشته. امنیتي قواعد وګوره.",
+    "unavailable":
+      "له Firebase سره اړیکه نشته. انټرنېټ وګوره."
+  };
+
+  return messages[error?.code] ||
+    error?.message ||
+    "ناپېژندل شوې ستونزه رامنځته شوه.";
+}
+
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch (error) {
+  showStatus("startupError", readableError(error));
+  throw error;
+}
+
+// د پاڼو بدلول
+window.showPage = function(page) {
+  document.querySelectorAll("main section[id]").forEach(section => {
+    if (section.id !== "app" && section.id !== "auth") {
+      section.classList.add("hidden");
+    }
+  });
+
+  $(page).classList.remove("hidden");
+};
+
+// د ننوتلو د طریقو بدلول
+$("emailTab").onclick = () => {
+  $("emailTab").classList.add("active");
+  $("phoneTab").classList.remove("active");
+  $("emailArea").classList.remove("hidden");
+  $("phoneArea").classList.add("hidden");
+};
+
+$("phoneTab").onclick = () => {
+  $("phoneTab").classList.add("active");
+  $("emailTab").classList.remove("active");
+  $("phoneArea").classList.remove("hidden");
+  $("emailArea").classList.add("hidden");
+};
+
+// د رنګونو امستنې
+window.setColor = function(color) {
+  document.documentElement.style.setProperty("--main", color);
+  localStorage.setItem("raselColor", color);
+};
+
+window.toggleDark = function() {
+  document.body.classList.toggle("dark");
   localStorage.setItem(
-    'raselDark',
-    document.body.classList.contains('dark')
+    "raselDark",
+    document.body.classList.contains("dark")
   );
-}
+};
 
-const savedColor = localStorage.getItem('raselColor');
+const savedColor = localStorage.getItem("raselColor");
 if (savedColor) setColor(savedColor);
 
-if (localStorage.getItem('raselDark') === 'true') {
-  document.body.classList.add('dark');
+if (localStorage.getItem("raselDark") === "true") {
+  document.body.classList.add("dark");
 }
-</script>
-</body>
-  </html>
-  
+
+// د کاروونکي پروفایل خوندي کول
+async function saveUserProfile(user) {
+  await setDoc(doc(db, "users", user.uid), {
+    email: normalizeEmail(user.email || ""),
+    displayName: user.displayName || "",
+    phoneNumber: user.phoneNumber || "",
+    updatedAt: serverTimestamp()
+  }, { merge: true });
+}
+
+// د برېښنالیک له لارې نوی حساب
+$("registerBtn").onclick = async () => {
+  if (busy) return;
+
+  const name = $("emailName").value.trim();
+  const email = normalizeEmail($("email").value);
+  const password = $("password").value;
+
+  if (!name || !email || !password) {
+    showStatus("status", "نوم، برېښنالیک او پټنوم ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await updateProfile(result.user, { displayName: name });
+    await saveUserProfile(result.user);
+
+    showStatus("status", "حساب په بریالیتوب جوړ شو.");
+
+  } catch (error) {
+    showStatus("status", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د برېښنالیک له لارې ننوتل
+$("loginBtn").onclick = async () => {
+  if (busy) return;
+
+  const email = normalizeEmail($("email").value);
+  const password = $("password").value;
+
+  if (!email || !password) {
+    showStatus("status", "برېښنالیک او پټنوم ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showStatus("status", "");
+  } catch (error) {
+    showStatus("status", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د reCAPTCHA جوړول
+function createVerifier(containerId, oldVerifier) {
+  if (oldVerifier) {
+    oldVerifier.clear();
+  }
+
+  return new RecaptchaVerifier(auth, containerId, {
+    size: "normal"
+  });
+}
+
+// د موبایل د تصدیق کوډ لېږل
+$("sendCodeBtn").onclick = async () => {
+  if (busy) return;
+
+  const phone = $("phoneNumber").value.trim();
+  const name = $("phoneName").value.trim();
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    showStatus("status", "شمېره د هېواد له کوډ سره ولیکه، لکه +937XXXXXXXX.");
+    return;
+  }
+
+  pendingPhoneName = name;
+  phoneFlow = "signin";
+
+  setBusy(true);
+
+  try {
+    phoneVerifier = createVerifier(
+      "recaptcha-container",
+      phoneVerifier
+    );
+
+    phoneConfirmation = await signInWithPhoneNumber(
+      auth,
+      phone,
+      phoneVerifier
+    );
+
+    $("codeArea").classList.remove("hidden");
+    showStatus("status", "د تایید کوډ ولېږل شو. خپل SMS وګوره.");
+
+  } catch (error) {
+    showStatus("status", readableError(error));
+    if (phoneVerifier) {
+      phoneVerifier.clear();
+      phoneVerifier = null;
+    }
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د موبایل کوډ تاییدول
+$("verifyCodeBtn").onclick = async () => {
+  if (busy) return;
+
+  const code = $("smsCode").value.trim();
+
+  if (!phoneConfirmation || !/^\d{6}$/.test(code)) {
+    showStatus("status", "سم شپږ عددي کوډ ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const result = await phoneConfirmation.confirm(code);
+
+    if (pendingPhoneName && !result.user.displayName) {
+      await updateProfile(result.user, {
+        displayName: pendingPhoneName
+      });
+    }
+
+    await saveUserProfile(auth.currentUser);
+
+    showStatus("status", "موبایل تایید شو او حساب ته داخل شوې.");
+
+    $("codeArea").classList.add("hidden");
+    $("smsCode").value = "";
+    phoneConfirmation = null;
+
+  } catch (error) {
+    showStatus("status", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د موبایل کاروونکي لپاره برېښنالیک نښلول
+$("linkEmailBtn").onclick = async () => {
+  if (busy || !auth.currentUser) return;
+
+  const email = normalizeEmail($("linkEmail").value);
+  const password = $("linkPassword").value;
+
+  if (!email || !password) {
+    showStatus("accountStatus", "برېښنالیک او پټنوم ولیکه.");
+    return;
+  }
+
+  if (auth.currentUser.email) {
+    showStatus("accountStatus", "له دې حساب سره برېښنالیک له مخکې تړلی دی.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const credential = EmailAuthProvider.credential(email, password);
+
+    const result = await linkWithCredential(
+      auth.currentUser,
+      credential
+    );
+
+    await saveUserProfile(result.user);
+
+    showStatus("accountStatus", "برېښنالیک له همدې حساب سره ونښلول شو.");
+
+  } catch (error) {
+    showStatus("accountStatus", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د برېښنالیک کاروونکي لپاره موبایل نښلول
+$("linkPhoneBtn").onclick = async () => {
+  if (busy || !auth.currentUser) return;
+
+  const phone = $("linkPhone").value.trim();
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    showStatus("accountStatus", "موبایل نمبر د هېواد له کوډ سره ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    linkVerifier = createVerifier(
+      "link-recaptcha-container",
+      linkVerifier
+    );
+
+    linkConfirmation = await linkWithPhoneNumber(
+      auth.currentUser,
+      phone,
+      linkVerifier
+    );
+
+    $("linkCodeArea").classList.remove("hidden");
+
+    showStatus("accountStatus", "د موبایل تصدیقي کوډ ولېږل شو.");
+
+  } catch (error) {
+    showStatus("accountStatus", readableError(error));
+    if (linkVerifier) {
+      linkVerifier.clear();
+      linkVerifier = null;
+    }
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د موبایل د نښلولو کوډ تایید
+$("verifyLinkPhoneBtn").onclick = async () => {
+  if (busy || !linkConfirmation) return;
+
+  const code = $("linkSmsCode").value.trim();
+
+  if (!/^\d{6}$/.test(code)) {
+    showStatus("accountStatus", "شپږ عددي کوډ ولیکه.");
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const result = await linkConfirmation.confirm(code);
+    await saveUserProfile(result.user);
+
+    showStatus("accountStatus", "موبایل له حساب سره په بریالیتوب ونښلول شو.");
+
+    $("linkCodeArea").classList.add("hidden");
+    $("linkSmsCode").value = "";
+    linkConfirmation = null;
+
+  } catch (error) {
+    showStatus("accountStatus", readableError(error));
+  } finally {
+    setBusy(false);
+  }
+};
+
+// د پیغامونو صندوق
+function loadMessages(user) {
+  if (unsubscribeMessages) {
+    unsubscribeMessages();
+    unsubscribeMessages = null;
+  }
+
+  $("inbox").replaceChildren();
+
+  if (!user.email) {
+    $("inbox").textContent =
+      "د پخوانیو برېښنالیکي پیغامونو لپاره، لومړی خپل برېښنالیک له حساب سره ونښلوه.";
+    return;
+  }
+
+  $("inbox").textContent = "پیغامونه لوډ کېږي...";
+
+  const inboxQuery = query(
+    collection(db, "messages"),
+    where("to", "==", normalizeEmail(user.email))
+  );
+
+  unsubscribeMessages = onSnapshot(
+    inboxQuery,
+    snapshot => {
+      $("inbox").replaceChildren();
+
+      if (snapshot.empty) {
+        $("inbox").textContent = "تر اوسه پیغام نشته.";
+        return;
+      }
+
+      snapshot.forEach(messageDoc => {
+        const data = messageDoc.data();
+
+        const box = document.createElement("div");
+        box.className = "message";
+
+        const sender = document.createElement("strong");
+        sender.textContent = "لېږونکی: " + (data.from || "ناڅرګند");
+
+        const content = document.createElement("p");
+        content.textContent = data.text || "";
+
+        box.append(sender, content);
+        $("in
