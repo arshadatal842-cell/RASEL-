@@ -2,1061 +2,194 @@
 <!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0B1020">
-  <link rel="manifest" href="/RASEL-/manifest.json">
-  <title>RASEL - رسائل</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D5257">
+<title>رسائل RASEL</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #eef2f7;
-      color: #172033;
-    }
-
-    header {
-      background: #173b67;
-      color: white;
-      padding: 20px;
-      text-align: center;
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 650px;
-      margin: 25px auto;
-      padding: 15px;
-    }
-
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px #0001;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      text-align: center;
-      color: #173b67;
-    }
-
-    h3 {
-      color: #173b67;
-    }
-
-    input,
-    textarea,
-    button {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    input,
-    textarea {
-      border: 1px solid #ccd4df;
-    }
-
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    button {
-      border: 0;
-      background: #1769aa;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .secondary {
-      background: #526579;
-    }
-
-    .danger {
-      background: #b42318;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .message {
-      background: #f0f5fa;
-      padding: 12px;
-      border-radius: 9px;
-      margin: 10px 0;
-      overflow-wrap: anywhere;
-    }
-
-    #status,
-    #appStatus,
-    #startupError,
-    .adminStatus {
-      text-align: center;
-      color: #b42318;
-      overflow-wrap: anywhere;
-    }
-
-    #startupError {
-      padding: 10px;
-    }
-
-    .admin-title {
-      background: #173b67;
-      color: white;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .small-text {
-      color: #526579;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-  </style>
+<style>
+:root {
+  --main: #0D5257;
+  --accent: #14B8A6;
+  --bg: #F0F7F6;
+  --card: #FFFFFF;
+  --text: #173B3B;
+}
+body.dark {
+  --bg: #101C1D;
+  --card: #1B2B2C;
+  --text: #F1F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  background: var(--main);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+}
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: var(--card);
+  padding: 12px 4px;
+  position: sticky;
+  top: 0;
+}
+nav button {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+main { padding: 15px; max-width: 650px; margin: auto; }
+.panel {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px #00000010;
+}
+h2 { color: var(--main); }
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #CBD5D5;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+button.action {
+  background: var(--main);
+  color: white;
+  border: 0;
+  padding: 13px 18px;
+  border-radius: 10px;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 16px;
+}
+button.action:active { opacity: .8; }
+.welcome {
+  background: linear-gradient(135deg, var(--main), var(--accent));
+  color: white;
+  padding: 24px;
+  border-radius: 17px;
+  margin-bottom: 15px;
+}
+.small { font-size: 13px; opacity: .8; }
+.hidden { display: none; }
+.color-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.color-choice {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #999;
+}
+</style>
 </head>
 
 <body>
-
-  <header>رسائل RASEL</header>
-
-  <div class="container">
-
-    <p id="startupError" role="alert"></p>
-
-    <!-- Login and Registration -->
-
-    <section id="auth" class="card">
-
-      <h2>حساب ته ننوتل</h2>
-
-      <input
-        id="email"
-        type="email"
-        autocomplete="email"
-        placeholder="برېښنالیک"
-      >
-
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        placeholder="پټ نوم"
-      >
-
-      <button id="registerBtn" type="button">
-        نوی حساب جوړول
-      </button>
-
-      <button id="loginBtn" type="button">
-        تسجيل الدخول
-      </button>
-
-      <p id="status" role="status"></p>
-
-    </section>
-
-    <!-- Main App -->
-
-    <section id="app" class="hidden">
-
-      <!-- Send Message -->
-
-      <div class="card">
-
-        <h2 id="welcome">ښه راغلاست</h2>
-
-        <input
-          id="recipient"
-          type="email"
-          placeholder="د ترلاسه کوونکي برېښنالیک"
-        >
-
-        <textarea
-          id="messageText"
-          maxlength="4000"
-          placeholder="خپل پیغام ولیکئ"
-        ></textarea>
-
-        <button id="sendBtn" type="button">
-          پیغام لېږل
-        </button>
-
-        <p id="appStatus" role="status"></p>
-
-      </div>
-
-      <!-- Inbox -->
-
-      <div class="card">
-
-        <h2>ترلاسه شوي پیغامونه</h2>
-
-        <div id="inbox">
-          پیغامونه لوډ کېږي...
-        </div>
-
-      </div>
-
-      <!-- Admin Dashboard -->
-
-      <section id="adminPanel" class="card hidden">
-
-        <h2 class="admin-title">
-          د RASEL د مدیر اداره
-        </h2>
-
-        <p style="text-align:center">
-          ښه راغلاست ARSHAD
-        </p>
-
-        <button
-          id="refreshAdminBtn"
-          type="button"
-        >
-          تازه کول
-        </button>
-
-        <!-- Registered Profiles -->
-
-        <h3>ثبت شوي کاروونکي</h3>
-
-        <p class="small-text">
-          دلته د هغو کاروونکو پروفایلونه ښکاري
-          چې RASEL ته یې ننوتل کړي وي.
-        </p>
-
-        <div id="adminUsers">
-          د کاروونکو معلومات لوډ کېږي...
-        </div>
-
-        <!-- All Messages -->
-
-        <h3>ټول پیغامونه</h3>
-
-        <div id="adminMessages">
-          پیغامونه لوډ کېږي...
-        </div>
-
-        <p id="adminStatus" class="adminStatus"></p>
-
-      </section>
-
-      <!-- Logout -->
-
-      <button
-        id="logoutBtn"
-        class="secondary"
-        type="button"
-      >
-        وتل
-      </button>
-
-    </section>
-
-  </div>
-
-  <script type="module">
-
-    // Firebase App
-
-    import {
-      initializeApp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-
-    // Firebase Authentication
-
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-
-    // Firebase Firestore
-
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      query,
-      where,
-      onSnapshot,
-      serverTimestamp,
-      getDocs,
-      doc,
-      setDoc,
-      deleteDoc
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-
-    // Firebase Configuration
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBy569z5FYYK9KO8ewlRnYuzwoqYEF8TRE",
-      authDomain: "rasael-d9e34.firebaseapp.com",
-      projectId: "rasael-d9e34",
-      storageBucket: "rasael-d9e34.firebasestorage.app",
-      messagingSenderId: "920571170441",
-      appId: "1:920571170441:web:82f9d5c74b8d8396ae0058",
-      measurementId: "G-LVS8L8MCWZ"
-    };
-
-
-    // Admin UID
-
-    const ADMIN_UID = "CYfZV0quy1OWlYjhcsPhJX4w6Jt1";
-
-
-    // HTML Elements
-
-    const $ = (id) => document.getElementById(id);
-
-
-    // Variables
-
-    let auth;
-    let db;
-    let unsubscribeMessages = null;
-    let busy = false;
-
-
-    // Busy Buttons
-
-    function setBusy(value) {
-
-      busy = value;
-
-      [
-        "registerBtn",
-        "loginBtn",
-        "sendBtn",
-        "logoutBtn"
-      ].forEach((id) => {
-
-        const button = $(id);
-
-        if (button) {
-          button.disabled = value;
-        }
-
-      });
-    }
-
-
-    // Error Messages
-
-    function readableError(error) {
-
-      const code = error?.code || "";
-
-      const messages = {
-
-        "auth/email-already-in-use":
-          "دا برېښنالیک مخکې حساب لري. Login وکاروئ.",
-
-        "auth/invalid-email":
-          "برېښنالیک سم نه دی.",
-
-        "auth/weak-password":
-          "پټ نوم لږ تر لږه ۶ توري ولري.",
-
-        "auth/invalid-credential":
-          "برېښنالیک یا پټ نوم ناسم دی.",
-
-        "auth/user-not-found":
-          "دا حساب ونه موندل شو.",
-
-        "auth/wrong-password":
-          "پټ نوم ناسم دی.",
-
-        "auth/too-many-requests":
-          "ډېرې هڅې شوې دي. لږ وروسته بیا هڅه وکړئ.",
-
-        "permission-denied":
-          "د Firebase اجازه نشته. Firestore Rules وګورئ.",
-
-        "unavailable":
-          "له Firebase سره اړیکه نشته. انټرنېټ وګورئ."
-      };
-
-      return messages[code] ||
-        error?.message ||
-        "ناپېژندل شوې تېروتنه رامنځته شوه.";
-    }
-
-
-    // Normalize Email
-
-    function normalizeEmail(value) {
-      return value.trim().toLowerCase();
-    }
-
-
-    // Initialize Firebase
-
-    try {
-
-      const firebaseApp = initializeApp(firebaseConfig);
-
-      auth = getAuth(firebaseApp);
-
-      db = getFirestore(firebaseApp);
-
-    } catch (error) {
-
-      $("startupError").textContent =
-        "د پروګرام د پیل ستونزه: " +
-        readableError(error);
-
-      throw error;
-    }
-
-
-    // Register New Account
-
-    $("registerBtn").addEventListener(
-      "click",
-      async () => {
-
-        if (busy) return;
-
-        const email =
-          normalizeEmail($("email").value);
-
-        const password =
-          $("password").value;
-
-        $("status").textContent = "";
-
-        if (!email || !password) {
-
-          $("status").textContent =
-            "برېښنالیک او پټ نوم ولیکئ.";
-
-          return;
-        }
-
-        setBusy(true);
-
-        try {
-
-          await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-          );
-
-          $("status").textContent =
-            "حساب جوړ شو.";
-
-        } catch (error) {
-
-          $("status").textContent =
-            readableError(error);
-
-        } finally {
-
-          setBusy(false);
-        }
-      }
-    );
-
-
-    // Login
-
-    $("loginBtn").addEventListener(
-      "click",
-      async () => {
-
-        if (busy) return;
-
-        const email =
-          normalizeEmail($("email").value);
-
-        const password =
-          $("password").value;
-
-        $("status").textContent = "";
-
-        if (!email || !password) {
-
-          $("status").textContent =
-            "برېښنالیک او پټ نوم ولیکئ.";
-
-          return;
-        }
-
-        setBusy(true);
-
-        try {
-
-          await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-          );
-
-          $("status").textContent = "";
-
-        } catch (error) {
-
-          $("status").textContent =
-            readableError(error);
-
-        } finally {
-
-          setBusy(false);
-        }
-      }
-    );
-
-
-    // Save User Profile
-
-    async function saveUserProfile(user) {
-
-      await setDoc(
-        doc(db, "users", user.uid),
-        {
-          email: normalizeEmail(user.email || ""),
-          updatedAt: serverTimestamp()
-        },
-        {
-          merge: true
-        }
-      );
-    }
-
-
-    // Load User Inbox
-
-    function loadMessages(user) {
-
-      if (unsubscribeMessages) {
-
-        unsubscribeMessages();
-
-        unsubscribeMessages = null;
-      }
-
-      $("inbox").textContent =
-        "پیغامونه لوډ کېږي...";
-
-      $("appStatus").textContent = "";
-
-      const inboxQuery = query(
-        collection(db, "messages"),
-        where(
-          "to",
-          "==",
-          normalizeEmail(user.email)
-        )
-      );
-
-      unsubscribeMessages = onSnapshot(
-
-        inboxQuery,
-
-        (snapshot) => {
-
-          $("inbox").replaceChildren();
-
-          if (snapshot.empty) {
-
-            $("inbox").textContent =
-              "تر اوسه پیغام نشته.";
-
-            return;
-          }
-
-          snapshot.forEach((messageDoc) => {
-
-            const data = messageDoc.data();
-
-            const wrapper =
-              document.createElement("div");
-
-            wrapper.className = "message";
-
-            const sender =
-              document.createElement("strong");
-
-            sender.textContent =
-              "لېږونکی: " +
-              (data.from || "ناڅرګند");
-
-            const content =
-              document.createElement("p");
-
-            content.textContent =
-              data.text || "";
-
-            wrapper.append(sender, content);
-
-            $("inbox").appendChild(wrapper);
-
-          });
-        },
-
-        (error) => {
-
-          $("appStatus").textContent =
-            readableError(error);
-
-        }
-      );
-    }
-
-
-    // Admin Dashboard
-
-    async function loadAdminData() {
-
-      const currentUser = auth.currentUser;
-
-      if (
-        !currentUser ||
-        currentUser.uid !== ADMIN_UID
-      ) {
-        return;
-      }
-
-      $("adminStatus").textContent = "";
-
-      $("adminUsers").textContent =
-        "د کاروونکو معلومات لوډ کېږي...";
-
-      $("adminMessages").textContent =
-        "پیغامونه لوډ کېږي...";
-
-      try {
-
-        const [usersSnapshot, messagesSnapshot] =
-          await Promise.all([
-
-            getDocs(collection(db, "users")),
-
-            getDocs(collection(db, "messages"))
-
-          ]);
-
-
-        // Show User Profiles
-
-        const usersArea = $("adminUsers");
-
-        usersArea.replaceChildren();
-
-        if (usersSnapshot.empty) {
-
-          usersArea.textContent =
-            "تر اوسه د کاروونکو پروفایلونه نشته.";
-
-        } else {
-
-          usersSnapshot.forEach((userDoc) => {
-
-            const data = userDoc.data();
-
-            const box =
-              document.createElement("div");
-
-            box.className = "message";
-
-            const email =
-              document.createElement("strong");
-
-            email.textContent =
-              data.email || "ایمیل نه دی ثبت شوی";
-
-            const uid =
-              document.createElement("p");
-
-            uid.className = "small-text";
-
-            uid.textContent =
-              "UID: " + userDoc.id;
-
-            box.append(email, uid);
-
-            usersArea.appendChild(box);
-
-          });
-        }
-
-
-        // Show All Messages
-
-        const messagesArea = $("adminMessages");
-
-        messagesArea.replaceChildren();
-
-        if (messagesSnapshot.empty) {
-
-          messagesArea.textContent =
-            "تر اوسه پیغام نشته.";
-
-          return;
-        }
-
-        messagesSnapshot.forEach((messageDoc) => {
-
-          const data = messageDoc.data();
-
-          const box =
-            document.createElement("div");
-
-          box.className = "message";
-
-
-          const sender =
-            document.createElement("p");
-
-          sender.textContent =
-            "لېږونکی: " +
-            (data.from || "ناڅرګند");
-
-
-          const receiver =
-            document.createElement("p");
-
-          receiver.textContent =
-            "ترلاسه کوونکی: " +
-            (data.to || "ناڅرګند");
-
-
-          const content =
-            document.createElement("p");
-
-          content.textContent =
-            data.text || "";
-
-
-          const deleteButton =
-            document.createElement("button");
-
-          deleteButton.className = "danger";
-
-          deleteButton.textContent =
-            "پیغام حذفول";
-
-
-          deleteButton.addEventListener(
-            "click",
-            async () => {
-
-              const confirmed = window.confirm(
-                "ایا دا پیغام حذف کړئ؟"
-              );
-
-              if (!confirmed) return;
-
-              deleteButton.disabled = true;
-
-              try {
-
-                await deleteDoc(messageDoc.ref);
-
-                box.remove();
-
-                if (
-                  messagesArea.children.length === 0
-                ) {
-
-                  messagesArea.textContent =
-                    "ټول پیغامونه حذف شول.";
-                }
-
-              } catch (error) {
-
-                alert(
-                  "پیغام حذف نه شو: " +
-                  readableError(error)
-                );
-
-                deleteButton.disabled = false;
-              }
-            }
-          );
-
-
-          box.append(
-            sender,
-            receiver,
-            content,
-            deleteButton
-          );
-
-          messagesArea.appendChild(box);
-
-        });
-
-      } catch (error) {
-
-        $("adminStatus").textContent =
-          "ستونزه: " + readableError(error);
-      }
-    }
-
-
-    // Refresh Admin Dashboard
-
-    $("refreshAdminBtn").addEventListener(
-      "click",
-      loadAdminData
-    );
-
-
-    // Authentication State
-
-    onAuthStateChanged(
-      auth,
-      async (user) => {
-
-        if (user) {
-
-          $("auth").classList.add("hidden");
-
-          $("app").classList.remove("hidden");
-
-          $("welcome").textContent =
-            "ښه راغلاست: " + user.email;
-
-
-          // Show Admin Panel Only To Admin
-
-          const adminUser =
-            user.uid === ADMIN_UID;
-
-          $("adminPanel").classList.toggle(
-            "hidden",
-            !adminUser
-          );
-
-
-          // Save User Profile
-
-          try {
-
-            await saveUserProfile(user);
-
-          } catch (error) {
-
-            $("appStatus").textContent =
-              "د پروفایل ثبت ستونزه: " +
-              readableError(error);
-          }
-
-
-          // Load Inbox
-
-          loadMessages(user);
-
-
-          // Load Admin Dashboard
-
-          if (adminUser) {
-
-            await loadAdminData();
-          }
-
-        } else {
-
-          $("auth").classList.remove("hidden");
-
-          $("app").classList.add("hidden");
-
-          $("adminPanel").classList.add("hidden");
-
-          $("inbox").textContent = "";
-
-          $("adminUsers").textContent = "";
-
-          $("adminMessages").textContent = "";
-
-          if (unsubscribeMessages) {
-
-            unsubscribeMessages();
-
-            unsubscribeMessages = null;
-          }
-        }
-      }
-    );
-
-
-    // Send Message
-
-    $("sendBtn").addEventListener(
-      "click",
-      async () => {
-
-        if (busy) return;
-
-        const currentUser = auth.currentUser;
-
-        const to =
-          normalizeEmail($("recipient").value);
-
-        const message =
-          $("messageText").value.trim();
-
-
-        if (!currentUser) {
-
-          $("appStatus").textContent =
-            "لومړی خپل حساب ته ننوځئ.";
-
-          return;
-        }
-
-
-        if (!to || !message) {
-
-          $("appStatus").textContent =
-            "د ترلاسه کوونکي برېښنالیک او پیغام ولیکئ.";
-
-          return;
-        }
-
-
-        if (message.length > 4000) {
-
-          $("appStatus").textContent =
-            "پیغام باید تر ۴۰۰۰ تورو زیات نه وي.";
-
-          return;
-        }
-
-
-        setBusy(true);
-
-        $("appStatus").textContent =
-          "پیغام لېږل کېږي...";
-
-
-        try {
-
-          await addDoc(
-            collection(db, "messages"),
-            {
-              from: normalizeEmail(currentUser.email),
-              to: to,
-              text: message,
-              createdAt: serverTimestamp()
-            }
-          );
-
-
-          $("messageText").value = "";
-
-          $("recipient").value = "";
-
-          $("appStatus").textContent =
-            "پیغام ولېږل شو.";
-
-
-          // Refresh Admin Messages
-
-          if (currentUser.uid === ADMIN_UID) {
-
-            await loadAdminData();
-          }
-
-        } catch (error) {
-
-          $("appStatus").textContent =
-            readableError(error);
-
-        } finally {
-
-          setBusy(false);
-        }
-      }
-    );
-
-
-    // Logout
-
-    $("logoutBtn").addEventListener(
-      "click",
-      async () => {
-
-        if (busy) return;
-
-        setBusy(true);
-
-        try {
-
-          if (unsubscribeMessages) {
-
-            unsubscribeMessages();
-
-            unsubscribeMessages = null;
-          }
-
-          await signOut(auth);
-
-        } catch (error) {
-
-          $("appStatus").textContent =
-            readableError(error);
-
-        } finally {
-
-          setBusy(false);
-        }
-      }
-    );
-
-  </script>
-
-
-  <!-- Service Worker -->
-
-  <script>
-
-    if ("serviceWorker" in navigator) {
-
-      window.addEventListener("load", () => {
-
-        navigator.serviceWorker.register(
-          "/RASEL-/sw.js"
-        ).catch((error) => {
-
-          console.error(
-            "RASEL Service Worker Error:",
-            error
-          );
-
-        });
-
-      });
-
-    }
-
-  </script>
-
+<header>رسائل RASEL</header>
+
+<nav>
+<button onclick="showPage('home')">کور</button>
+<button onclick="showPage('friends')">ملګري</button>
+<button onclick="showPage('messages')">پیغامونه</button>
+<button onclick="showPage('settings')">امستنې</button>
+</nav>
+
+<main>
+
+<section id="home">
+<div class="welcome">
+<h2 style="color:white">رسائل ته ښه راغلاست</h2>
+<p>ستاسو د اړیکو نړۍ</p>
+</div>
+
+<div class="panel">
+<h2>زموږ موخه</h2>
+<p>له ملګرو او کورنۍ سره په اسانه اړیکه کې اوسئ.</p>
+</div>
+</section>
+
+<section id="friends" class="hidden">
+<div class="panel">
+<h2>ملګري</h2>
+<input placeholder="د ملګري لټون">
+<p>د ملګرو لېست به دلته ښکاره شي.</p>
+</div>
+</section>
+
+<section id="messages" class="hidden">
+<div class="panel">
+<h2>پیغامونه</h2>
+<p>ستاسې خبرې اترې به دلته ښکاره شي.</p>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="panel">
+<h2>د پروګرام امستنې</h2>
+
+<p>د خوښې رنګ وټاکئ:</p>
+<div class="color-row">
+<button class="color-choice" style="background:#0D5257" onclick="setColor('#0D5257')"></button>
+<button class="color-choice" style="background:#2563EB" onclick="setColor('#2563EB')"></button>
+<button class="color-choice" style="background:#7C3AED" onclick="setColor('#7C3AED')"></button>
+<button class="color-choice" style="background:#DB2777" onclick="setColor('#DB2777')"></button>
+<button class="color-choice" style="background:#D97706" onclick="setColor('#D97706')"></button>
+<button class="color-choice" style="background:#15803D" onclick="setColor('#15803D')"></button>
+</div>
+
+<button class="action" onclick="toggleDark()">د شپې او ورځې بڼه بدلول</button>
+<p class="small">ستاسې د رنګ انتخاب په همدې وسیله کې خوندي کېږي.</p>
+</div>
+</section>
+
+</main>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('main section').forEach(s => {
+    s.classList.add('hidden');
+  });
+  document.getElementById(page).classList.remove('hidden');
+}
+
+function setColor(color) {
+  document.documentElement.style.setProperty('--main', color);
+  localStorage.setItem('raselColor', color);
+}
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem(
+    'raselDark',
+    document.body.classList.contains('dark')
+  );
+}
+
+const savedColor = localStorage.getItem('raselColor');
+if (savedColor) setColor(savedColor);
+
+if (localStorage.getItem('raselDark') === 'true') {
+  document.body.classList.add('dark');
+}
+</script>
 </body>
 </html>
